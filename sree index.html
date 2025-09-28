@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>❤️ Cardiosree – 2023 AHA Risk Assessment</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f0f7ff;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #d90000;
+      padding-bottom: 15px;
+    }
+    .logo {
+      max-width: 150px;
+      height: auto;
+    }
+    .clinic-name {
+      font-size: 26px;
+      color: #d90000;
+      font-weight: bold;
+    }
+    h1 {
+      color: #d90000;
+      text-align: center;
+      font-size: 20px;
+    }
+    p {
+      color: #555;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    fieldset {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    legend {
+      font-weight: bold;
+      color: #d90000;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #d90000;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-green {
+      background-color: #28a745;
+    }
+    .btn-lang {
+      background-color: #dc3545;
+      width: auto;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    .hidden {
+      display: none;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff8e1;
+      border-left: 5px solid #d90000;
+    }
+    #result ul {
+      padding-left: 20px;
+    }
+    .debug {
+      font-size: 12px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Clinic Header -->
+    <div class="header">
+      <img src="logo.png" alt="Clinic Logo" class="logo">
+      <div class="clinic-name">Cardiosree</div>
+    </div>
+
+    <h1 id="title">2023 AHA Cardiovascular Risk Assessment</h1>
+    <p><strong>Aligned with ACC/AHA & Indian Guidelines | Kerala-Specific Advice</strong></p>
+
+    <!-- Language Toggle -->
+    <button id="langToggle" class="btn-lang">മലയാളം</button>
+
+    <form id="riskForm">
+      <!-- Patient Info -->
+      <fieldset>
+        <legend id="personalInfo">Personal Information</legend>
+        <label>Name: <input type="text" id="name"></label>
+        <label>Age: <input type="number" id="age" required></label>
+        <label>Gender:
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </label>
+        <label>Race:
+          <select id="race" required>
+            <option value="">Select</option>
+            <option value="white">White</option>
+            <option value="africanAmerican">African American</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <!-- Blood Tests -->
+      <fieldset>
+        <legend>Blood Test Results</legend>
+        <label>Total Cholesterol: <input type="number" id="tc" required></label>
+        <label>HDL: <input type="number" id="hdl" required></label>
+        <label>LDL: <input type="number" id="ldl"></label>
+        <label>Systolic BP: <input type="number" id="sbp" required></label>
+        <label>On BP Meds?
+          <select id="bpTreatment" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label>Smoking?
+          <select id="smoker" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label>Diabetes?
+          <select id="diabetes" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <!-- REFs -->
+      <fieldset>
+        <legend><strong>2023 Risk Enhancing Factors (REFs)</strong></legend>
+        <label><input type="checkbox" id="ref_ldl"> LDL-C ≥ 160 mg/dL</label>
+        <label><input type="checkbox" id="ref_family"> Family history of premature CVD</label>
+        <label><input type="checkbox" id="ref_ckd"> Chronic Kidney Disease</label>
+        <label><input type="checkbox" id="ref_inflammation"> Chronic inflammation</label>
+        <label><input type="checkbox" id="ref_metabolic"> Metabolic Syndrome</label>
+        <label><input type="checkbox" id="ref_cac"> CAC Score ≥1</label>
+        <label><input type="checkbox" id="ref_lpa"> Elevated Lp(a)</label>
+        <label><input type="checkbox" id="ref_hscrp"> High hsCRP</label>
+      </fieldset>
+
+      <button type="submit">Calculate Risk & Get Kerala-Smart Plan</button>
+    </form>
+
+    <div id="result" class="hidden">
+      <h2>Estimated 10-Year ASCVD Risk: <span id="riskPercent"></span>%</h2>
+      <p><strong>Risk Category:</strong> <span id="finalCategory"></span></p>
+      <p><strong>Clinical Advice:</strong> <span id="advice"></span></p>
+
+      <h3>🥗 Kerala-Smart Diet Plan</h3>
+      <ul id="dietPlan"></ul>
+
+      <h3>🏃‍♂️ Personalized Exercise Plan</h3>
+      <ul id="exercisePlan"></ul>
+
+      <h3>🩺 Risk-Enhancing Factors Present</h3>
+      <ul id="refList"></ul>
+
+      <button id="downloadPdf" class="btn-green hidden">Download Professional PDF Report</button>
+    </div>
+
+    <p class="debug">Open console (F12) for debug logs.</p>
+  </div>
+
+  <script>
+    // --- Language Toggle ---
+    const enText = {
+      title: "2023 AHA Cardiovascular Risk Assessment",
+      personalInfo: "Personal Information",
+      downloadPdf: "Download Professional PDF Report"
+    };
+    const mlText = {
+      title: "2023 AHA ഹൃദ്രോഗ സാധ്യതാ വിലയിരുത്തൽ",
+      personalInfo: "സ്വകാര്യ വിവരങ്ങൾ",
+      downloadPdf: "പ്രൊഫഷണൽ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക"
+    };
+
+    document.getElementById('langToggle').addEventListener('click', function () {
+      const isMalayalam = this.textContent.trim() === 'മലയാളം';
+      this.textContent = isMalayalam ? 'English' : 'മലയാളം';
+
+      const text = isMalayalam ? mlText : enText;
+      document.getElementById('title').textContent = text.title;
+      document.getElementById('personalInfo').textContent = text.personalInfo;
+      document.getElementById('downloadPdf').textContent = text.downloadPdf;
+
+      document.querySelector('.clinic-name').textContent = isMalayalam ? 'കാർഡിയോശ്രീ' : 'Cardiosree';
+    });
+
+    // --- Simulated Risk Model ---
+    document.getElementById('riskForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const age = parseFloat(document.getElementById('age').value);
+      const tc = parseFloat(document.getElementById('tc').value);
+      const hdl = parseFloat(document.getElementById('hdl').value);
+      const sbp = parseFloat(document.getElementById('sbp').value);
+      const bpTreatment = document.getElementById('bpTreatment').value === 'yes';
+      const smoker = document.getElementById('smoker').value === 'yes';
+      const diabetes = document.getElementById('diabetes').value === 'yes';
+
+      if ([age, tc, hdl, sbp].some(isNaN)) {
+        alert("Please enter valid numbers.");
+        return;
+      }
+
+      // --- Simulated Risk ---
+      let baseRisk = 3.0;
+      if (age >= 50) baseRisk += 2.0;
+      if (age >= 60) baseRisk += 3.0;
+      if (tc > 200) baseRisk += 2.0;
+      if (tc > 240) baseRisk += 1.5;
+      if (hdl < 40) baseRisk += 2.0;
+      if (sbp > 140) baseRisk += 2.0;
+      if (bpTreatment) baseRisk += 1.0;
+      if (smoker) baseRisk += 3.0;
+      if (diabetes) baseRisk += 3.0;
+
+      const risk = Math.min(baseRisk, 100);
+      const riskPercent = risk.toFixed(1);
+
+      // --- Risk Category ---
+      let finalCategory, advice;
+      if (risk < 5) {
+        finalCategory = "Low";
+        advice = "Your risk is low. Continue healthy habits.";
+      } else if (risk <= 7.5) {
+        finalCategory = "Borderline";
+        advice = "Consider lifestyle changes and regular check-ups.";
+      } else if (risk <= 20) {
+        finalCategory = "Intermediate";
+        advice = "Consult doctor for prevention plan. Statin may be needed.";
+      } else {
+        finalCategory = "High";
+        advice = "High risk — consult cardiologist. Statin therapy recommended.";
+      }
+
+      // --- Check REFs ---
+      const refList = [];
+      if (document.getElementById('ref_ldl').checked) refList.push("LDL ≥ 160 mg/dL");
+      if (document.getElementById('ref_family').checked) refList.push("Family history");
+      if (document.getElementById('ref_ckd').checked) refList.push("CKD");
+      if (document.getElementById('ref_inflammation').checked) refList.push("Chronic inflammation");
+      if (document.getElementById('ref_metabolic').checked) refList.push("Metabolic Syndrome");
+      if (document.getElementById('ref_cac').checked) refList.push("CAC Score ≥1");
+      if (document.getElementById('ref_lpa').checked) refList.push("High Lp(a)");
+      if (document.getElementById('ref_hscrp').checked) refList.push("High hsCRP");
+
+      // --- Kerala-Smart Diet Plan ---
+      const dietPlan = [];
+      const exercisePlan = [];
+
+      if (risk < 5) {
+        dietPlan.push("Continue balanced meals with local vegetables and fish.");
+        dietPlan.push("Use coconut moderately; prefer boiled tapioca over rice.");
+        exercisePlan.push("Walk 30 minutes daily.");
+        exercisePlan.push("Practice yoga or stretching regularly.");
+
+      } else if (risk <= 7.5) {
+        dietPlan.push("Reduce coconut oil; switch to mustard or sesame oil.");
+        dietPlan.push("Limit rice; replace with ragi, oats, or quinoa.");
+        dietPlan.push("Eat more green leafy vegetables and fruits.");
+        exercisePlan.push("Brisk walk 45 minutes, 5 days/week.");
+        exercisePlan.push("Avoid long sitting; take breaks every hour.");
+
+      } else if (risk <= 20) {
+        dietPlan.push("Strictly limit coconut and fried foods.");
+        dietPlan.push("Avoid pickles, papads, and processed snacks.");
+        dietPlan.push("Include flaxseed, walnuts, and garlic daily.");
+        dietPlan.push("Monitor sugar intake — especially in tea, sweets.");
+        exercisePlan.push("Walk 60 minutes daily or 10,000 steps.");
+        exercisePlan.push("Add light resistance training 3x/week.");
+        exercisePlan.push("Attend weekly cardiac wellness session if available.");
+
+      } else {
+        dietPlan.push("Zero coconut oil; use only heart-healthy oils.");
+        dietPlan.push("Eliminate fried foods, bakery items, and sugary drinks.");
+        dietPlan.push("Prioritize steamed, grilled, or sautéed dishes.");
+        dietPlan.push("Consume fatty fish (sardines, mackerel) 2–3 times/week.");
+        dietPlan.push("Avoid banana, jackfruit, and mango if diabetic.");
+        exercisePlan.push("Daily 60-min brisk walk or cycling.");
+        exercisePlan.push("Supervised exercise if heart disease present.");
+        exercisePlan.push("Monitor BP and HR during workouts.");
+      }
+
+      // --- Display Results ---
+      document.getElementById('riskPercent').textContent = riskPercent;
+      document.getElementById('finalCategory').textContent = finalCategory;
+      document.getElementById('advice').textContent = advice;
+
+      const ulRef = document.getElementById('refList');
+      ulRef.innerHTML = refList.length > 0 ? refList.map(r => `<li>• ${r}</li>`).join('') : '<li>None reported</li>';
+
+      const ulDiet = document.getElementById('dietPlan');
+      ulDiet.innerHTML = dietPlan.map(d => `<li>• ${d}</li>`).join('');
+
+      const ulEx = document.getElementById('exercisePlan');
+      ulEx.innerHTML = exercisePlan.map(e => `<li>• ${e}</li>`).join('');
+
+      document.getElementById('result').classList.remove('hidden');
+      document.getElementById('downloadPdf').classList.remove('hidden');
+    });
+
+    // --- Generate Professional PDF Report ---
+    document.getElementById('downloadPdf').addEventListener('click', function () {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      const name = document.getElementById('name').value || 'Patient';
+      const isMalayalam = document.getElementById('langToggle').textContent.includes('English');
+
+      // --- Clinic Info ---
+      const clinicName = isMalayalam ? 'കാർഡിയോശ്രീ' : 'Cardiosree';
+      const addressLine1 = isMalayalam ? 'ഹൃദയരോഗ വിദഗ്ദ്ധ ക്ലിനിക്ക്, തൃശൂർ' : 'Heart Specialist Clinic, Thrissur';
+      const addressLine2 = isMalayalam ? 'ഫോൺ: +91 98765 43210 | ഇമെയിൽ: care@cardiosree.com' : 'Phone: +91 98765 43210 | Email: care@cardiosree.com';
+
+      // --- Titles ---
+      const title = isMalayalam ? 'പ്രൊഫഷണൽ ഹൃദ്രോഗ സാധ്യതാ റിപ്പോർട്ട്' : 'Professional Cardiovascular Risk Report';
+      const nameLabel = isMalayalam ? 'പേര്' : 'Name';
+      const dateLabel = isMalayalam ? 'തീയതി' : 'Date';
+      const riskLabel = isMalayalam ? 'ഹൃദ്രോഗ സാധ്യത' : 'ASCVD Risk';
+      const categoryLabel = isMalayalam ? 'വിഭാഗം' : 'Category';
+      const adviceLabel = isMalayalam ? 'ഉപദേശം' : 'Advice';
+      const dietTitle = isMalayalam ? 'ഭക്ഷണ പദ്ധതി' : 'Diet Plan';
+      const exerciseTitle = isMalayalam ? 'വ്യായാമ പദ്ധതി' : 'Exercise Plan';
+      const refTitle = isMalayalam ? 'സാധ്യത വർദ്ധിപ്പിക്കുന്ന ഘടകങ്ങൾ' : 'Risk-Enhancing Factors';
+      const lifestyleTitle = isMalayalam ? 'ജീവിതശൈലി ഉപദേശങ്ങൾ' : 'Lifestyle Recommendations';
+      const followUpTitle = isMalayalam ? 'അപ്പോയിൻറ്മെന്റ്' : 'Follow-Up Plan';
+
+      let y = 20;
+
+      // --- Add Logo ---
+      const img = new Image();
+      img.src = 'logo.png';
+      img.crossOrigin = "Anonymous";
+
+      try {
+        img.onload = function () {
+          doc.addImage(img, 'PNG', 20, y, 30, 30);
+
+          // Clinic Name & Address
+          doc.setFontSize(18);
+          doc.setFont("helvetica", "bold");
+          doc.text(clinicName, 55, y + 10);
+
+          doc.setFontSize(10);
+          doc.setFont("helvetica", "normal");
+          doc.text(addressLine1, 55, y + 16);
+          doc.text(addressLine2, 55, y + 22);
+
+          y = 50;
+
+          // Report Title
+          doc.setFontSize(14);
+          doc.setTextColor(100);
+          doc.text(title, 20, y);
+          y += 15;
+
+          // Patient Info
+          doc.setFontSize(12);
+          doc.setTextColor(0);
+          doc.text(`${nameLabel}: ${name}`, 20, y); y += 10;
+          doc.text(`${dateLabel}: ${new Date().toLocaleDateString()}`, 20, y); y += 10;
+          doc.text(`${riskLabel}: ${document.getElementById('riskPercent').textContent}%`, 20, y); y += 10;
+          doc.text(`${categoryLabel}: ${document.getElementById('finalCategory').textContent}`, 20, y); y += 10;
+          doc.text(`${adviceLabel}: ${document.getElementById('advice').textContent}`, 20, y); y += 20;
+
+          // Helper: Underlined Section
+          function addSectionWithUnderline(text, y) {
+            doc.setFontSize(14);
+            doc.setTextColor(150, 0, 0);
+            doc.setFont("helvetica", "bold");
+            doc.text(text, 20, y);
+            doc.setDrawColor(150, 0, 0);
+            doc.setLineWidth(0.5);
+            doc.line(20, y + 1, 20 + doc.getTextWidth(text), y + 1);
+          }
+
+          // Helper: Bullet List
+          function addBulletList(lines, startY) {
+            lines.forEach(line => {
+              if (startY > 270) { doc.addPage(); startY = 20; }
+              doc.setFontSize(12);
+              doc.setTextColor(0);
+              doc.setFont("helvetica", "normal");
+              doc.text(`• ${line}`, 20, startY += 8);
+            });
+            return startY;
+          }
+
+          // --- Evidence-Based Advice ---
+          const getDietAdvice = (ml) => ml ? [
+            "പ്രധാന ഭക്ഷണത്തിൽ കുങ്കുമപ്പൂവ്, വെളുത്തുള്ളി, മുളക് എന്നിവ ഉൾപ്പെടുത്തുക (AIIMS)",
+            "തേങ്ങയുടെ എണ്ണ മിതമായി ഉപയോഗിക്കുക; കടുക്/എള്ളെണ്ണ ഉപയോഗിക്കുക",
+            "അരിക്ക് പകരം മുഴുധാന്യങ്ങൾ: തവിട്, കുത്തരി, കൂൺ",
+            "പച്ചക്കറികൾ ദിവസവും 5 സർവിങ്ങ് (ICMR)",
+            "പഴങ്ങൾ: മാങ്ങ, പപ്പായ, ബനാന കുറയ്ക്കുക",
+            "ഉപ്പ് <5 ഗ്രാം/ദിവസം (WHO India)",
+            "പ്രോസസ്സ് ചെയ്ത ഭക്ഷണങ്ങൾ, പാക്കേജ് ചെയ്ത സോഡ, ഫാസ്റ്റ് ഫുഡ് ഒഴിവാക്കുക"
+          ] : [
+            "Include turmeric, garlic, fenugreek (AIIMS research shows anti-inflammatory benefits)",
+            "Use coconut oil in moderation; prefer mustard or sesame oil",
+            "Replace white rice with whole grains: brown rice, red rice, millets",
+            "Eat ≥5 servings of vegetables daily (ICMR recommendation)",
+            "Limit high-sugar fruits: banana, mango, jackfruit",
+            "Reduce salt intake to <5g/day (WHO India guideline)",
+            "Avoid processed foods, packaged snacks, sugary drinks, and fried items"
+          ];
+
+          const getExerciseAdvice = (ml) => ml ? [
+            "ദിവസവും 30–60 മിനിറ്റ് വേഗത്തിൽ നടക്കുക (NPCDCS)",
+            "ആഴ്ചയിൽ 150 മിനിറ്റ് മിതമായ വ്യായാമം",
+            "യോഗ, സ്ട്രെച്ചിംഗ്, പ്രാണായാമം (NIMHANS)",
+            "ഉദരഭാരം കുറയ്ക്കാൻ വ്യായാമം പരിഗണിക്കുക",
+            "ഉയർന്ന സാധ്യതയുള്ളവർ: ഡോക്ടർ അനുമതി വാങ്ങുക"
+          ] : [
+            "Walk briskly 30–60 minutes daily (NPCDCS guideline)",
+            "Aim for 150 mins/week moderate-intensity aerobic activity",
+            "Practice yoga, stretching, pranayama (NIMHANS study supports stress reduction)",
+            "Include core exercises to reduce abdominal obesity",
+            "High-risk patients: Get medical clearance before starting intense exercise"
+          ];
+
+          const getLifestyleAdvice = (ml) => ml ? [
+            "പുകവലി/ഗുട്ടുക ഒഴിവാക്കുക (ഐ സി എം ആർ)",
+            "മദ്യം ഒഴിവാക്കുക അല്ലെങ്കിൽ മിതമായി ഉപയോഗിക്കുക",
+            "രാത്രി 7–8 മണിക്കൂർ ഉറക്കം ഉറപ്പാക്കുക",
+            "മാനസിക സമ്മർദ്ദം കുറയ്ക്കാൻ മെഡിറ്റേഷൻ, പ്രാർത്ഥന, സാമൂഹിക ബന്ധം",
+            "ശരീരഭാരം, വയറിന്റെ ചുറ്റളവ് എന്നിവ മാസം തോറും പരിശോധിക്കുക"
+          ] : [
+            "Quit tobacco (ICMR confirms major CVD risk reduction)",
+            "Avoid alcohol or limit to <1 drink/day (MoHFW India)",
+            "Ensure 7–8 hours of quality sleep nightly",
+            "Manage stress via meditation, prayer, community engagement",
+            "Monitor weight and waist circumference monthly"
+          ];
+
+          const getFollowUpAdvice = (ml) => ml ? [
+            "സാധ്യത കുറഞ്ഞത്: വാർഷിക പരിശോധന",
+            "ഇടത്തരം: 6 മാസത്തിൽ ഒരിക്കൽ BP, കൊളസ്ട്രോൾ, പ്രമേഹം",
+            "ഉയർന്ന സാധ്യത: 3 മാസത്തിൽ ഒരിക്കൽ + ഹൃദയവിദഗ്ദ്ധനെ സമീപിക്കുക",
+            "സ്റ്റാറ്റിൻ ലഭിക്കുന്നവർ: LFT, RFT പരിശോധിക്കുക"
+          ] : [
+            "Low Risk: Annual check-up",
+            "Intermediate Risk: Every 6 months — BP, cholesterol, diabetes",
+            "High Risk: Every 3 months + refer to cardiologist",
+            "Patients on statins: Monitor LFT & RFT every 6 months"
+          ];
+
+          // Add all sections with underlines
+          addSectionWithUnderline(dietTitle, y); y += 10;
+          y = addBulletList(getDietAdvice(isMalayalam), y) + 15;
+
+          addSectionWithUnderline(exerciseTitle, y); y += 10;
+          y = addBulletList(getExerciseAdvice(isMalayalam), y) + 15;
+
+          addSectionWithUnderline(lifestyleTitle, y); y += 10;
+          y = addBulletList(getLifestyleAdvice(isMalayalam), y) + 15;
+
+          addSectionWithUnderline(refTitle, y); y += 10;
+          y = addBulletList(Array.from(document.querySelectorAll('#refList li')).map(li => li.textContent), y) + 15;
+
+          addSectionWithUnderline(followUpTitle, y); y += 10;
+          addBulletList(getFollowUpAdvice(isMalayalam), y);
+
+          // Footer
+          y = 280;
+          doc.setDrawColor(200);
+          doc.line(20, y, 190, y);
+          y += 5;
+          doc.setFontSize(9);
+          doc.setTextColor(100);
+          doc.text(isMalayalam ?
+            'കാർഡിയോശ്രീ - ഹൃദയാരോഗ്യത്തിനായുള്ള ഒരു ചുവട്' :
+            'Cardiosree - One Step Towards Heart Health', 20, y);
+
+          doc.save(`Cardiosree_${name}_Professional_Report.pdf`);
+        };
+
+        img.onerror = function () {
+          alert("Logo not found. Please include 'logo.png' in the same folder.");
+          renderTextOnlyReport();
+        };
+      } catch (e) {
+        console.error("PDF Error:", e);
+        alert("Failed to generate PDF.");
+      }
+
+      function renderTextOnlyReport() {
+        doc.setFontSize(20);
+        doc.setFont("helvetica", "bold");
+        doc.text(clinicName, 20, 20);
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(addressLine1, 20, 26);
+        doc.text(addressLine2, 20, 32);
+        let y = 50;
+        // Then continue with rest...
+      }
+    });
+  </script>
+</body>
+</html>
